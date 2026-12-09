@@ -1,0 +1,152 @@
+<!DOCTYPE html> <html lang="en"> <head> <meta http-equiv="Content-Type" content="text/html; charset=UTF-8"> <meta charset="utf-8"> <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no"> <meta http-equiv="X-UA-Compatible" content="IE=edge"> <title> CSAPP Chapter 2, notes | Lin Hsuancheng's Corner 😋 </title> <meta name="author" content="Hsuancheng Lin"> <meta name="description" content="Personal website of Lin Hsuancheng "> <meta name="keywords" content="Lin Hsuancheng, Computer Science, Machine learning"> <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https:; style-src 'self' 'unsafe-inline' https:; img-src 'self' data: https:; font-src 'self' data: https:; media-src 'self' https:; frame-src 'self' https:; connect-src 'self' https:;"> <style>
+  :root {
+    --max-content-width: 930px;
+  }
+</style> <link rel="stylesheet" href="/assets/css/tailwind.css?v=50c64c15cbb9fd1ce6056fdb8bcb4b62"> <link defer rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@7.2.0/css/all.min.css" integrity="sha256-MVopmdyC2tYTiJ8wlktf0uh0v4NgT+vNdyVFepi7Q0c=" crossorigin="anonymous"> <link defer rel="stylesheet" href="https://cdn.jsdelivr.net/npm/academicons@1.9.5/css/academicons.min.css" integrity="sha256-SzrCOBJbGVFMahewkgjwnApaV2+av1DwMAA+/QGLyZw=" crossorigin="anonymous"> <link defer rel="stylesheet" href="https://cdn.jsdelivr.net/npm/scholar-icons@1.0.3/css/scholar-icons.css" integrity="sha256-VY3hHVj/hNX3fYG6wtbA6TcKJQl7+FthzGSyIB64klY=" crossorigin="anonymous"> <link defer rel="stylesheet" type="text/css" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Libre+Baskerville:wght@400;700&amp;family=Noto+Serif+SC:wght@400;600&amp;display=swap"> <link defer rel="stylesheet" href="/assets/css/jekyll-pygments-themes-github.css?v=591dab5a4e56573bf4ef7fd332894c99" media="" id="highlight_theme_light"> <link rel="shortcut icon" href="data:image/svg+xml,&lt;svg%20xmlns=%22http://www.w3.org/2000/svg%22%20viewBox=%220%200%20100%20100%22&gt;&lt;text%20y=%22.9em%22%20font-size=%2290%22&gt;%F0%9F%98%8B&lt;/text&gt;&lt;/svg&gt;"> <link rel="stylesheet" href="/assets/css/main.css?v=3116ba77db9ee1581d05bb3e86fbf7f1"> <link rel="canonical" href="https://linhsuancheng.github.io/blog/2026/csapp-chapter-2-notes/"> <link rel="stylesheet" href="/assets/al_email_protect/css/email-protect.css"> <link rel="stylesheet" href="/assets/css/editorial.css?v=5a77dff1933dbd58befddfa33ae889ae"> </head> <body class="fixed-top-nav "> <header> <nav id="navbar" class="navbar navbar-light navbar-expand-sm fixed-top" role="navigation"> <div class="container"> <a class="navbar-brand title font-weight-lighter" href="/"> Lin Hsuancheng's Corner 😋 </a> <button class="navbar-toggler collapsed navbar-toggler-main" type="button" data-nav-toggle="navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation"> <span class="sr-only">Toggle navigation</span> <span class="icon-bar top-bar"></span> <span class="icon-bar middle-bar"></span> <span class="icon-bar bottom-bar"></span> </button> <div class="collapse navbar-collapse navbar-collapse-main" id="navbarNav"> <ul class="navbar-nav navbar-menu-list flex-nowrap"> <li class="nav-item "> <a class="nav-link" href="/">about </a> </li> <li class="nav-item active"> <a class="nav-link" href="/blog/">blog </a> </li> <li class="nav-item "> <a class="nav-link" href="/publications/">publications </a> </li> <li class="nav-item "> <a class="nav-link" href="/projects/">projects </a> </li> <li class="nav-item "> <a class="nav-link" href="/repositories/">repositories </a> </li> <li class="nav-item "> <a class="nav-link" href="/teaching/">teaching </a> </li> <li class="nav-item"> <button id="search-toggle" type="button" title="Search" aria-label="Open search"> <span class="nav-link">ctrl k <i class="fa-solid fa-magnifying-glass"></i></span> </button> </li> </ul> </div> </div> </nav> <progress id="progress" value="0"> <div class="progress-container"> <span class="progress-bar"></span> </div> </progress> </header> <div class="container mt-5" role="main"> <div class="post"> <header class="post-header"> <h1 class="post-title">CSAPP Chapter 2, notes</h1> <p class="post-meta"> Created on November 24, 2026 </p> <p class="post-tags"> <a href="/blog/2026"> <i class="fa-solid fa-calendar fa-sm"></i> 2026 </a>   ·   <a href="/blog/tag/tech"> <i class="fa-solid fa-hashtag fa-sm"></i> tech</a>   <a href="/blog/tag/csapp"> <i class="fa-solid fa-hashtag fa-sm"></i> csapp</a>   ·   <a href="/blog/category/notes"> <i class="fa-solid fa-tag fa-sm"></i> notes</a> </p> </header> <article class="post-content"> <div id="markdown-content"> <p>我们读完了 CSAPP 的 Chapter 2，做一点 notes，记录我们觉得值得记录的东西。某种形式的工作量证明。</p> <h2 id="关于-big-endian和-little-endian">关于 Big endian，和 Little endian</h2> <p>注意到 C 语言的作者用的电脑是小端，因此，在 C 语言，乃至整个现代计算机领域，小端序的地位无可撼动。</p> <h2 id="关于-bit-strings-unsigned-integers-和-signed-integers">关于 Bit Strings, Unsigned Integers 和 Signed Integers</h2> <p>总的来说，这个部分我们讨论三个对象：</p> <ul> <li>Bit Strings \(B := \{1, 0\}^n\)</li> <li>Unsigned integers \(U := \{0, 1, \dots, 2^n - 1\}\)</li> <li>Two’s complement integers \(T := \{-2^{n-1}, \dots, -1, 0, 1, \dots, 2^{n-1} - 1\}\)</li> </ul> <p>它们其实是同一个东西 $Z := \mathbb{Z}/2^n\mathbb{Z}$，我们只是选取了不同代表元，并为不同代表元的集合取不同的名字。</p> <p>我们记 $U$ $B$ $T$ $Z$ 之间的映射函数为 \(\operatorname{X2Y}\)，其中 \(X, Y \in \{B, U, T\}\)。如果我们有一个运算 \((\operatorname{op}_Z := + \, \text{or} \, \cdot) \in Z \times Z \to Z\) 可以以某种方式“lowering”到 $B$ $U$ $T$ 上的运算 \(\operatorname{op}_B, \operatorname{op}_U, \operatorname{op}_T\)，保持交换性质（同态）：</p> \[\operatorname{X2Y}(\operatorname{op}_X(x, y)) = \operatorname{op}_Y(\operatorname{X2Y}(x), \operatorname{X2Y}(y)), \quad \forall X, Y \in \{B, U, T\}\] <p>我们就可以在任何一个方便的空间（通常是 $U$）上得到我们想要的关于 $\operatorname{op}$ 的性质，并通过 $Z$ 作为中介映射到所有我们想要的空间（例如 $T$）上。CSAPP Chapter 2 的推导大抵如此。</p> <h2 id="关于-twos-complement-和取补码">关于 Two’s Complement 和取补码</h2> <p>我常常把“取反加一（取补码）”和“补码解释”混在一起，这他妈居然是两个事情，但是又共享补码这个名字，我们做一点解释。</p> <p>“取补码”是取相反数在 \(B = \{0, 1\}^n\) 上的实现，具体地，它是：</p> \[\operatorname{neg}_B(x) := \operatorname{Z2B}(-\operatorname{B2Z}(x)), \quad \forall x \in B\] <p>而“补码解释”是把 $B$ 上的 bit string 解释为 $T$ 上的整数，具体地，它是：</p> \[\operatorname{B2T}(x) := \operatorname{Z2T}(\operatorname{B2Z}(x)), \quad \forall x \in B\] <h2 id="关于-c-语言的-signed-和-unsigned以及-casting">关于 C 语言的 signed 和 unsigned，以及 casting</h2> <p>C 语言有时会做 casting，这容易导致一些 buggy 的代码，我们举一个例子。</p> <div class="language-c highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="kt">int</span> <span class="nf">foo</span><span class="p">()</span> <span class="p">{</span>
+    <span class="k">return</span> <span class="n">INT_MIN</span> <span class="o">&lt;</span> <span class="mi">1u</span><span class="p">;</span>
+<span class="p">}</span>
+</code></pre></div></div> <p>上面的代码返回 0，然而在我们的直觉中，<code class="language-plaintext highlighter-rouge">INT_MIN</code> 是一个负数，小于 <code class="language-plaintext highlighter-rouge">1u</code>（正数），看起来和我们的直觉不太一样。</p> <p>原因在于 C 语言的 casting 规则要求 signed 被转换为 unsigned（居然不是 unsigned 被转换为 signed），因此 <code class="language-plaintext highlighter-rouge">INT_MIN</code> 被转换为 unsigned 后变成了一个很大的正数，导致了上面的结果。</p> <h2 id="关于乘法">关于乘法</h2> <p><code class="language-plaintext highlighter-rouge">(a * 9)</code> 可以被拆成 <code class="language-plaintext highlighter-rouge">(a &lt;&lt; 3 + a)</code>，编译器用这个来加速程序运行，这已经是老生常谈。然而，如何发射最少的指令来加速运行似乎是一个有趣的话题。例如 <code class="language-plaintext highlighter-rouge">(a * 15)</code> 可以被拆成 <code class="language-plaintext highlighter-rouge">(a &lt;&lt; 3 + a &lt;&lt; 2 + a &lt;&lt; 1 + a)</code>——那我们可以做得更好吗？当然可以，<code class="language-plaintext highlighter-rouge">(a * 15)</code> 可以被拆成 <code class="language-plaintext highlighter-rouge">(a &lt;&lt; 4 - a)</code>，这样我们只需要发射一个移位指令和一个减法指令。那么，最小值是多少？</p> <p>总的来说，这个最小值的上界似乎和 <a href="https://en.wikipedia.org/wiki/Non-adjacent_form" rel="external nofollow noopener" target="_blank">NAF</a> 中非零值的个数相关。但是我们还没有来得及学，我们有时间会回到这个话题。</p> <h2 id="关于除法">关于除法</h2> <p>无符号数的除法比较简单，要计算 \(\frac{x}{y}\)，我们只要找到符合条件的 \(q, r\) 使得 \(x = qy + r\)，并且 \(0 \le r &lt; y\)。</p> <table> <tbody> <tr> <td>有趣的是有符号数的除法，总的来说，有符号数除法仍然满足 $$x = qy + r, \quad</td> <td>r</td> <td>&lt;</td> <td>y</td> <td>$$。</td> </tr> </tbody> </table> <p>然而，这不能保证除法的唯一性，我们还需要别的除法性质，它们可能包括：</p> <ul> <li>对称性质：\(-q(a, b) = q(-a, b) = q(a, -b)\)</li> <li> <table> <tbody> <tr> <td>周期性质：$$r(a, b) = r(a + k</td> <td>b</td> <td>, b), \quad \forall k \in \mathbb{Z}$$</td> </tr> </tbody> </table> </li> <li> <table> <tbody> <tr> <td>以及余数性质：$$0 \le r &lt;</td> <td>b</td> <td>$$</td> </tr> </tbody> </table> </li> </ul> <p>这些性质并不能完全相容，不同语言根据不同需求选择了不同的除法，例如 C 语言选取对称性质，这可能和现代除法器的实现相关：现代除法器似乎总是一个无符号的 Core 加上符号逻辑实现的，对称性质看起来比较自然。</p> <h2 id="关于浮点数">关于浮点数</h2> <p>浮点数的定义中有趣的地方是 Exponent 在 Denormalized Number 和 Normalized Number 中的偏移。</p> <p>在浮点数规格 $(S, E, M)$ 下，$(s, e, f)$ 对应的浮点值：</p> \[V = (-1)^S \cdot M \cdot 2^{E - Bias}\] <p>其中：</p> \[Bias = 2^{k-1} - 1, \quad E = \begin{cases} e, &amp; \text{if } 1 \le e \le 2^k - 2 \\ e + 1, &amp; \text{if } e = 0 \end{cases}\] <p>其中 $k$ 是 Exponent 的位数。</p> <p>我们看到，$E$ 在 Denormalized Number 和 Normalized Number 中对 $e$ 有不同的偏移，总的来说，这是为了补偿 Denormalized Number 中没有 implied leading one 的影响，保证最大的 Denormalized Number 和最小的 Normalized Number 之间的间隔是连续的，这里的连续指的是最小的 Normalized Number 与最大的 Denormalized Number 之差和相邻的 Denormalized Number（注意它们在数轴上是均匀的）之间的差是相同的。</p> <p>我们通过计算说明这一点：</p> <p>在标准 IEEE 配置下，相邻 Denormalized Number 之间的差是 \(\Delta_{denorm} = 2^{1 - Bias} \cdot 0.0 \cdots 01 = 2^{1 - Bias - n}\)</p> <p>其中 $n$ 是 Fraction 的位数。</p> <p>最大的 Denormalized Number 是 \(V_{max-denorm} = 2^{1 - Bias} \cdot (1 - 2^{-n}) = 2^{1 - Bias} - 2^{1 - Bias - n}\)</p> <p>最小的 Normalized Number 是 \(V_{min-norm} = 2^{1 - Bias}\)</p> <p>二者相差 \(V_{min-norm} - V_{max-denorm} = 2^{1 - Bias - n}\)</p> <p>因此有 \(\Delta_{denorm} = 2^{1 - Bias - n} = V_{min-norm} - V_{max-denorm}\)</p> <p>这就实现了从 Denormalized Number 到 Normalized Number 的平滑过渡。</p> </div> </article> </div> </div> <footer class="fixed-bottom" role="contentinfo"> <div class="container mt-0"> © Copyright 2026 Hsuancheng Lin. Powered by <a href="https://jekyllrb.com/" target="_blank" rel="external nofollow noopener">Jekyll</a> with <a href="https://github.com/alshedivat/al-folio" rel="external nofollow noopener" target="_blank">al-folio</a> theme. Hosted by <a href="https://pages.github.com/" target="_blank" rel="external nofollow noopener">GitHub Pages</a>. Last updated: December 09, 2026. </div> </footer> <script>
+  window.alFolio = {
+    compatBootstrap: false
+  };
+</script> <script src="/assets/js/nav-toggle.js?v=141bd79a73ebc0f0b6ea58e440ae79fc"></script> <script defer src="https://cdn.jsdelivr.net/npm/masonry-layout@4.2.2/dist/masonry.pkgd.min.js" integrity="sha256-Nn1q/fx0H7SNLZMQ5Hw5JLaTRZp0yILA/FRexe19VdI=" crossorigin="anonymous"></script> <script defer src="https://cdn.jsdelivr.net/npm/imagesloaded@5.0.0/imagesloaded.pkgd.min.js" integrity="sha256-htrLFfZJ6v5udOG+3kNLINIKh2gvoKqwEhHYfTTMICc=" crossorigin="anonymous"></script> <script defer src="/assets/js/masonry.js?v=e49affc7bd2646f6acdad1dbe02c2359" type="text/javascript"></script> <script defer type="text/javascript" id="MathJax-script" src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-mml-chtml.js" integrity="sha256-MASABpB4tYktI2Oitl4t+78w/lyA+D7b/s9GEP0JOGI=" crossorigin="anonymous"></script> <script src="/assets/al_math/js/mathjax-setup.js"></script> <script src="/assets/js/tooltips-setup.js?v=fe487e99db6c43751e6e7bdb2d6a0611"></script> <script src="/assets/js/no_defer.js?v=53b1b1a645525975c963ce8bf8bfefcf"></script> <script defer src="/assets/js/common.js?v=87baac90f765f2f3362dcf6aaf312a8a"></script> <script defer src="/assets/js/copy_code.js?v=c8a01c11a92744d44b093fc3bda915df" type="text/javascript"></script> <script defer src="/assets/js/jupyter_new_tab.js?v=896d254890d9b47f0281f63bfccf0dee"></script> <script defer src="https://cdn.jsdelivr.net/npm/medium-zoom@1.1.0/dist/medium-zoom.min.js" integrity="sha256-ZgMyDAIYDYGxbcpJcfUnYwNevG/xi9OHKaR/8GK+jWc=" crossorigin="anonymous"></script> <script defer src="/assets/al_img_tools/js/zoom.js"></script> <script defer src="/assets/js/progress-bar.js?v=499464c5c63ced6cf7ad62509f1e2610" type="text/javascript"></script> <script src="https://cdn.jsdelivr.net/npm/vanilla-back-to-top@7.2.1/dist/vanilla-back-to-top.min.js" integrity="sha256-uMJJ3EoTyfRBoTbR+lrfu1uRQ87RZG8AR3cVNuQVeFg=" crossorigin="anonymous"></script> <script>
+    addBackToTop();
+  </script> <script type="module" src="/assets/al_search/js/search/ninja-keys.min.js"></script> <ninja-keys hidebreadcrumbs noautoloadmdicons placeholder="Type to start searching"></ninja-keys> <script src="/assets/al_search/js/search-setup.js"></script> <script>
+// get the ninja-keys element
+const ninja = document.querySelector('ninja-keys');
+
+// add the home and posts menu items
+ninja.data = [{
+    id: "nav-about",
+    title: "about",
+    section: "Navigation",
+    handler: () => {
+      window.location.href = "/";
+    },
+  },{id: "nav-blog",
+          title: "blog",
+          description: "",
+          section: "Navigation",
+          handler: () => {
+            window.location.href = "/blog/";
+          },
+        },{id: "nav-publications",
+          title: "publications",
+          description: "publications by categories in reversed chronological order. generated by jekyll-scholar.",
+          section: "Navigation",
+          handler: () => {
+            window.location.href = "/publications/";
+          },
+        },{id: "nav-projects",
+          title: "projects",
+          description: "A growing collection of your cool projects.",
+          section: "Navigation",
+          handler: () => {
+            window.location.href = "/projects/";
+          },
+        },{id: "nav-repositories",
+          title: "repositories",
+          description: "Edit the `_data/repositories.yml` and change the `github_users` and `github_repos` lists to include your own GitHub profile and repositories.",
+          section: "Navigation",
+          handler: () => {
+            window.location.href = "/repositories/";
+          },
+        },{id: "nav-teaching",
+          title: "teaching",
+          description: "Course materials, schedules, and resources.",
+          section: "Navigation",
+          handler: () => {
+            window.location.href = "/teaching/";
+          },
+        },{id: "post-csapp-chapter-2-notes",
+        
+          title: "CSAPP Chapter 2, notes",
+        
+        description: "",
+        section: "Posts",
+        handler: () => {
+          
+            window.location.href = "/blog/2026/csapp-chapter-2-notes/";
+          
+        },
+      },{id: "post-四元数-旋转和-su-2-与-so-3-的双覆盖关系",
+        
+          title: "四元数，旋转和 SU(2) 与 SO(3) 的双覆盖关系",
+        
+        description: "",
+        section: "Posts",
+        handler: () => {
+          
+            window.location.href = "/blog/2026/quaternion-rotation-and-su2/";
+          
+        },
+      },{id: "post-语言-神-和谜语-关于三神的谜题",
+        
+          title: "语言，神，和谜语——关于三神的谜题",
+        
+        description: "",
+        section: "Posts",
+        handler: () => {
+          
+            window.location.href = "/blog/2026/three-god-problem/";
+          
+        },
+      },{id: "post-拉斯维加斯-券商-和筹码",
+        
+          title: "拉斯维加斯，券商，和筹码",
+        
+        description: "",
+        section: "Posts",
+        handler: () => {
+          
+            window.location.href = "/blog/2026/09/las-vegas-brokers-and-chips/";
+          
+        },
+      },{id: "post-llm-文字-和托尔斯泰-deepseek-v4-pro-0813-会生成-战争与和平-吗",
+        
+          title: "LLM，文字，和托尔斯泰——deepseek v4 pro 0813 会生成《战争与和平》吗？",
+        
+        description: "",
+        section: "Posts",
+        handler: () => {
+          
+            window.location.href = "/blog/2026/08/llm-writing-tolstoy-deepseek-v4-pro/";
+          
+        },
+      },{id: "post-一个按钮-按下-50-概率把你所有资产变为原先的-0-1-倍-50-概率把你所有资产变为原先的-9-倍-我们应该按下它吗",
+        
+          title: "一个按钮，按下 50% 概率把你所有资产变为原先的 0.1 倍，50% 概率把你所有资产变为原先的 9 倍，我们应该按下它吗？",
+        
+        description: "",
+        section: "Posts",
+        handler: () => {
+          
+            window.location.href = "/blog/2026/should-you-press-the-wealth-button/";
+          
+        },
+      },{id: "news-a-simple-inline-announcement-with-markdown-emoji-sparkles-smile",
+          title: 'A simple inline announcement with Markdown emoji! <img class="emoji" title=":sparkles:" alt=":sparkles:" src="https://github.githubassets.com/images/icons/emoji/unicode/2728.png" height="20" width="20"> <img class="emoji" title=":smile:" alt=":smile:" src="https://github.githubassets.com/images/icons/emoji/unicode/1f604.png" height="20" width="20">',
+          description: "",
+          section: "News",},{id: "news-lin-hsuancheng-39-s-corner-was-deployed-fireworks-fireworks-fireworks",
+          title: 'Lin Hsuancheng&#39;s Corner was deployed <img class="emoji" title=":fireworks:" alt=":fireworks:" src="https://github.githubassets.com/images/icons/emoji/unicode/1f386.png" height="20" width="20"><img class="emoji" title=":fireworks:" alt=":fireworks:" src="https://github.githubassets.com/images/icons/emoji/unicode/1f386.png" height="20" width="20"><img class="emoji" title=":fireworks:" alt=":fireworks:" src="https://github.githubassets.com/images/icons/emoji/unicode/1f386.png" height="20" width="20">',
+          description: "",
+          section: "News",},{id: "news-we-built-linhsuancheng-stream-sieve-https-github-com-linhsuancheng-stream-sieve-tada-rocket",
+          title: 'We built [LinHsuancheng/stream-sieve](https://github.com/LinHsuancheng/stream-sieve)! <img class="emoji" title=":tada:" alt=":tada:" src="https://github.githubassets.com/images/icons/emoji/unicode/1f389.png" height="20" width="20"> <img class="emoji" title=":rocket:" alt=":rocket:" src="https://github.githubassets.com/images/icons/emoji/unicode/1f680.png" height="20" width="20">',
+          description: "",
+          section: "News",},{
+        id: 'social-email',
+        title: 'email',
+        section: 'Socials',
+        handler: () => {
+          window.open("mailto:%68%73%75%61%6E%63%68%65%6E%67_%6C%69%6E@%73%74%75.%70%6B%75.%65%64%75.%63%6E", "_blank");
+        },
+      },{
+        id: 'social-rss',
+        title: 'RSS Feed',
+        section: 'Socials',
+        handler: () => {
+          window.open("/feed.xml", "_blank");
+        },
+      },];
+
+</script> <script src="/assets/al_search/js/shortcut-key.js"></script> <script defer src="/assets/al_email_protect/js/email-protect.js"></script> </body> </html>
