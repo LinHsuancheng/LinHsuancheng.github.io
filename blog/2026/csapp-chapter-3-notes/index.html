@@ -1,0 +1,172 @@
+<!DOCTYPE html> <html lang="en"> <head> <meta http-equiv="Content-Type" content="text/html; charset=UTF-8"> <meta charset="utf-8"> <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no"> <meta http-equiv="X-UA-Compatible" content="IE=edge"> <title> CSAPP Chapter 3, notes | Lin Hsuancheng's Corner 😋 </title> <meta name="author" content="Hsuancheng Lin"> <meta name="description" content="Personal website of Lin Hsuancheng "> <meta name="keywords" content="Lin Hsuancheng, Computer Science, Machine learning"> <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https:; style-src 'self' 'unsafe-inline' https:; img-src 'self' data: https:; font-src 'self' data: https:; media-src 'self' https:; frame-src 'self' https:; connect-src 'self' https:;"> <style>
+  :root {
+    --max-content-width: 930px;
+  }
+</style> <link rel="stylesheet" href="/assets/css/tailwind.css?v=50c64c15cbb9fd1ce6056fdb8bcb4b62"> <link defer rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@7.2.0/css/all.min.css" integrity="sha256-MVopmdyC2tYTiJ8wlktf0uh0v4NgT+vNdyVFepi7Q0c=" crossorigin="anonymous"> <link defer rel="stylesheet" href="https://cdn.jsdelivr.net/npm/academicons@1.9.5/css/academicons.min.css" integrity="sha256-SzrCOBJbGVFMahewkgjwnApaV2+av1DwMAA+/QGLyZw=" crossorigin="anonymous"> <link defer rel="stylesheet" href="https://cdn.jsdelivr.net/npm/scholar-icons@1.0.3/css/scholar-icons.css" integrity="sha256-VY3hHVj/hNX3fYG6wtbA6TcKJQl7+FthzGSyIB64klY=" crossorigin="anonymous"> <link defer rel="stylesheet" type="text/css" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Libre+Baskerville:wght@400;700&amp;family=Noto+Serif+SC:wght@400;600&amp;display=swap"> <link defer rel="stylesheet" href="/assets/css/jekyll-pygments-themes-github.css?v=591dab5a4e56573bf4ef7fd332894c99" media="" id="highlight_theme_light"> <link rel="shortcut icon" href="data:image/svg+xml,&lt;svg%20xmlns=%22http://www.w3.org/2000/svg%22%20viewBox=%220%200%20100%20100%22&gt;&lt;text%20y=%22.9em%22%20font-size=%2290%22&gt;%F0%9F%98%8B&lt;/text&gt;&lt;/svg&gt;"> <link rel="stylesheet" href="/assets/css/main.css?v=3116ba77db9ee1581d05bb3e86fbf7f1"> <link rel="canonical" href="https://linhsuancheng.github.io/blog/2026/csapp-chapter-3-notes/"> <link rel="stylesheet" href="/assets/al_email_protect/css/email-protect.css"> <link rel="stylesheet" href="/assets/css/editorial.css?v=5a77dff1933dbd58befddfa33ae889ae"> </head> <body class="fixed-top-nav "> <header> <nav id="navbar" class="navbar navbar-light navbar-expand-sm fixed-top" role="navigation"> <div class="container"> <a class="navbar-brand title font-weight-lighter" href="/"> Lin Hsuancheng's Corner 😋 </a> <button class="navbar-toggler collapsed navbar-toggler-main" type="button" data-nav-toggle="navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation"> <span class="sr-only">Toggle navigation</span> <span class="icon-bar top-bar"></span> <span class="icon-bar middle-bar"></span> <span class="icon-bar bottom-bar"></span> </button> <div class="collapse navbar-collapse navbar-collapse-main" id="navbarNav"> <ul class="navbar-nav navbar-menu-list flex-nowrap"> <li class="nav-item "> <a class="nav-link" href="/">about </a> </li> <li class="nav-item active"> <a class="nav-link" href="/blog/">blog </a> </li> <li class="nav-item "> <a class="nav-link" href="/publications/">publications </a> </li> <li class="nav-item "> <a class="nav-link" href="/projects/">projects </a> </li> <li class="nav-item "> <a class="nav-link" href="/repositories/">repositories </a> </li> <li class="nav-item "> <a class="nav-link" href="/teaching/">teaching </a> </li> <li class="nav-item"> <button id="search-toggle" type="button" title="Search" aria-label="Open search"> <span class="nav-link">ctrl k <i class="fa-solid fa-magnifying-glass"></i></span> </button> </li> </ul> </div> </div> </nav> <progress id="progress" value="0"> <div class="progress-container"> <span class="progress-bar"></span> </div> </progress> </header> <div class="container mt-5" role="main"> <div class="post"> <header class="post-header"> <h1 class="post-title">CSAPP Chapter 3, notes</h1> <p class="post-meta"> Created on December 09, 2026 </p> <p class="post-tags"> <a href="/blog/2026"> <i class="fa-solid fa-calendar fa-sm"></i> 2026 </a>   ·   <a href="/blog/tag/tech"> <i class="fa-solid fa-hashtag fa-sm"></i> tech</a>   <a href="/blog/tag/csapp"> <i class="fa-solid fa-hashtag fa-sm"></i> csapp</a>   ·   <a href="/blog/category/notes"> <i class="fa-solid fa-tag fa-sm"></i> notes</a> </p> </header> <article class="post-content"> <div id="markdown-content"> <p>我们读完了 CSAPP 的 Chapter 3，做一点 notes，记录我们觉得值得记录的东西，某种形式的工作量证明。</p> <h2 id="关于-programmers-model">关于 Programmer’s model</h2> <p>总的来说，我们有必要理解计算机为程序员提供什么东西。Programmer’s model 包含：</p> <ul> <li>一个平坦内存模型，在这里，内存就是一个能够用地址（e.g. <code class="language-plaintext highlighter-rouge">0x00000000</code>-<code class="language-plaintext highlighter-rouge">0xffffffff</code>）来读和写的机器</li> <li>很多寄存器，每个可以放数字</li> <li>一个指令集，关于我们怎么操作寄存器和内存中的数字</li> <li>一个计数器（Program Counter），用来指示执行什么指令</li> </ul> <h2 id="关于指令">关于指令</h2> <p>看起来没有什么神秘的，总的来说，一个指令是：</p> \[\operatorname{op}\ \operatorname{operands}\] <p>其中，operands 是被操作数，是内存、寄存器、立即数（写进指令的固定数字）或者没有操作数；op 是操作，规定怎么操作 operands。</p> <h3 id="为什么-mov-不能从内存写内存">为什么 <code class="language-plaintext highlighter-rouge">mov</code> 不能从内存写内存</h3> <p>x86 指令里只有一套寻址编码字段（ModR/M + SIB），一条指令最多只能描述 1 个内存地址。看起来，支持两个内存地址会让 Decoder 很难受，因为指令太长了。</p> <h3 id="为什么-movl-要清空高-32-bit">为什么 <code class="language-plaintext highlighter-rouge">movl</code> 要清空高 32 bit</h3> <p>看起来很反人类，对吧？有且只有对 32-bits 的操作清空了更高 bits，而 8-bits、16-bits 操作没有此类问题。总的来说，看到这种 convention 说明 ISA 中有一套屎山架构，是无数架构师们用数十年堆出来的。</p> <p>关于清空高 32 bit 的原因：</p> <ul> <li>在现代超标量乱序执行 CPU 中，硬件会做 reg renaming 来实现乱序执行，这就是说，如果指令间没有实际依赖，我们就给指令换物理寄存器，提前执行。</li> <li>在大部分 32-bit 操作中，我们真的不关心高 32-bit，然而，如果我们不强制清空高 32-bit，reg 的值就会依赖更早的、修改了高 32-bit 的行为，我们的处理器会更加低效。</li> <li>因此，设计师们在乱序处理器的时代加入了这条清空高 32-bit 的规则。</li> <li>为什么不把 8/16-bits 顺手改了？因为这是屎山，没人敢动。</li> </ul> <h3 id="指针是什么">指针是什么？</h3> <p>C 提供了指针抽象让我们不用和地址打交道，然而，这个抽象让很多人难以理解。</p> <p>总的来说，指针操作是 $(\text{reg})$ 的操作，而非指针的操作是 $\text{reg}$ 的操作。简单来说就是这样，汇编让人更加容易理解指针的本质。</p> <h2 id="关于分支">关于分支</h2> <h3 id="为什么只有-jmp-支持-indirect-jmp">为什么只有 <code class="language-plaintext highlighter-rouge">jmp</code> 支持 indirect jmp</h3> <ul> <li>因为条件跳转要做分支预测</li> <li>在分支预测的时候要考虑 indirect 的 reg 中的值太复杂了喵。</li> </ul> <h3 id="为什么现代编译器喜欢-cmov-胜过-jmp">为什么现代编译器喜欢 <code class="language-plaintext highlighter-rouge">cmov</code> 胜过 <code class="language-plaintext highlighter-rouge">jmp</code> </h3> <ul> <li>因为不用做分支预测，我们只是引入了一个 MUX 就能做到这一点</li> <li>不用洗流水线，太棒了。</li> </ul> <h2 id="关于循环">关于循环</h2> <h3 id="关于循环和分支">关于循环和分支</h3> <p>看起来循环强于分支，在“顺序 + 分支 + 循环”中，似乎分支（<code class="language-plaintext highlighter-rouge">if</code>）可以用循环（<code class="language-plaintext highlighter-rouge">while</code>）实现：</p> <div class="language-cpp highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="k">if</span> <span class="p">(</span><span class="n">somecondition</span><span class="p">)</span> <span class="p">{</span>
+    <span class="n">body</span><span class="p">;</span>
+<span class="p">}</span>
+</code></pre></div></div> <p>可以用</p> <div class="language-cpp highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="kt">bool</span> <span class="n">flag</span> <span class="o">=</span> <span class="n">somecondition</span><span class="p">;</span>
+<span class="k">while</span> <span class="p">(</span><span class="n">flag</span><span class="p">)</span> <span class="p">{</span>
+    <span class="n">body</span><span class="p">;</span>
+    <span class="n">flag</span> <span class="o">=</span> <span class="mi">0</span><span class="p">;</span>
+<span class="p">}</span>
+</code></pre></div></div> <p>代替。</p> <h3 id="关于-switch">关于 <code class="language-plaintext highlighter-rouge">switch</code> </h3> <p>一个让没有思考过的我感到惊异的事实：<code class="language-plaintext highlighter-rouge">switch</code> 的效率和 <code class="language-plaintext highlighter-rouge">case</code> 中的数字的分布模式相关。</p> <ul> <li>稠密/顺序：<code class="language-plaintext highlighter-rouge">switch</code> 会生成连续的跳转表，$O(1)$ 跳转</li> <li>稀疏/跳跃：<code class="language-plaintext highlighter-rouge">switch</code> 生成二分查找风格的跳转表，$O(\log N)$</li> <li>混合形式（很多个相互分离的稠密区间）：编译器采用混合策略，$O(\log k)$ 左右的跳转，其中 $k$ 是区间的个数</li> </ul> <h2 id="栈和过程">栈和过程</h2> <p>栈的概念非常迷人，总的来说，它是一块从你能用的最大内存地址向下延伸的内存块，我们有一个特殊的寄存器 stack pointer 指向被占用栈的最小地址（我们称之为栈顶）。</p> <p>当我们说“移交控制权”的时候（听上去很 fancy 对吧）其实真的没有什么难的：我们把 <code class="language-plaintext highlighter-rouge">rsp</code> 指向的地址减掉一部分（我们称之为“开辟栈空间”，又一个 fancy 的词），然后把我们想存的数据扔到 $\text{rsp} + k$ 的位置，最后把 Program Counter 指向的指令地址（也就是要移交控制权的过程要执行的下一条指令）存进 <code class="language-plaintext highlighter-rouge">rsp</code> 指向的位置，然后把 Program Counter 设置到我们要调用过程的位置。</p> <p>当我们 <code class="language-plaintext highlighter-rouge">return</code> 时，我们要“交还控制权”，这也是一样的：我们把 stack pointer 指向的地址（如果我们控制得当，总是把用好的数据扔掉、stack pointer 加回去，那么 <code class="language-plaintext highlighter-rouge">return</code> 时 stack pointer 当然指向父过程的下一条指令）扔给 Program Counter，然后把 stack pointer 加回去（注意，加回去其实是收回了空间！）。</p> <p>你可以看到，stack 的结构为我们提供了多大的便利，来调用和返回过程。</p> <p>事实上，OS 与用户程序之间吓人的术语也无非是如此。</p> <h3 id="缓冲区攻击">缓冲区攻击</h3> <p>理解缓冲区攻击对我们理解 stack 有帮助。我们通过一个例子理解这个：</p> <div class="language-c highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="kt">void</span> <span class="nf">echo</span><span class="p">()</span> <span class="p">{</span>
+    <span class="kt">char</span> <span class="n">buf</span><span class="p">[</span><span class="mi">8</span><span class="p">];</span>   <span class="c1">// 在栈上开辟 8 字节数组</span>
+    <span class="n">gets</span><span class="p">(</span><span class="n">buf</span><span class="p">);</span>     <span class="c1">// 读入一行字符串，但不检查长度</span>
+<span class="p">}</span>
+</code></pre></div></div> <p>当我们将要执行 <code class="language-plaintext highlighter-rouge">gets</code> 时，栈上的空间从上到下依次是：</p> <ul> <li>父过程数据</li> <li><strong>返回地址</strong></li> <li><code class="language-plaintext highlighter-rouge">buf[8]</code></li> </ul> <p>可以想象，如果 <code class="language-plaintext highlighter-rouge">gets</code> 允许我们往 <code class="language-plaintext highlighter-rouge">buf</code> 里面写超过 8 字符的内容（实际上的确如此），我们就可以：</p> <ul> <li>塞入一段恶意代码在栈上</li> <li>覆盖跳转地址，在 <code class="language-plaintext highlighter-rouge">return</code> 时跳转到恶意代码。</li> </ul> <p>我们有不同的方式应对这种攻击：</p> <ul> <li>栈随机化：我们在一定范围内平移栈的起始位置，由于你不知道恶意代码的位置，就不能准确跳转。</li> <li>Canary value：我们从 read-only 的地方复制一段特殊数据，塞到栈缓冲区的上面，如果你要写 return address，就要写 canary value。所以除非你把 canary value 写得和原来一样（通常来讲，你看不到它的值，它是运行时随机的），我们只要检查 canary value 是否保持前后一致就能防住缓冲区溢出攻击。</li> <li>不可执行栈：AMD 在某代 CPU 中引入了数据执行位，用来标记这个段是否能够执行，通过将数据标记为不可执行，我们一定程度上防住了跳转攻击。</li> </ul> <h2 id="数组和结构体">数组和结构体</h2> <h3 id="指针算术">指针算术</h3> <p>C 为我们提供了指针算术，例如，对于指针 $p$，我们可以计算：</p> \[\operatorname{addr}(p + i) := \operatorname{addr}(p) + \operatorname{sizeof}(*p) \cdot i\] <p>以及对于同样 type 的 $p_1$、$p_2$，我们可以计算：</p> \[p_1 - p_2 := (\operatorname{addr}(p_1) - \operatorname{addr}(p_2)) / \operatorname{sizeof}(*p)\] <p>这看起来很神秘，为什么我们要引入 <code class="language-plaintext highlighter-rouge">sizeof</code> 的乘除呢？我们已经知道它们无非是 64 位数字的加减法。</p> <p>事实上，C 试图在指针中引入仿射空间的算术，在这里有两种对象：</p> <ul> <li>（固定类型的）指针，它们是几何空间中的“点”</li> <li>步长，它们是几何空间中的“箭头”，单位步长代表的长度是指针对应数据类型的长度</li> </ul> <p>你可以想象：</p> <ul> <li>点和点不能加（如果可以，能加出什么有意义的东西呢？），但是可以减（得到两个点中间的步长）</li> <li>点和步长可以加减（小彩蛋，$a[i]$ 和 $i[a]$ 都是合理的，它们都是点和步长的加法），得到另一个点</li> <li>步长和步长可以加减，得到另一个步长</li> </ul> <h3 id="对齐">对齐</h3> <p>我们知道 <code class="language-plaintext highlighter-rouge">struct</code> 中的数据并不是紧密地连在一起，我们中间会插入一些 padding，为了 alignment。</p> <p>为什么要引入 alignment：</p> <ul> <li>总的来说，我们按照 64 Byte 一个 Cache line 取数据（而不是一个个 Byte 取）</li> <li>如果数据没有对齐，正好在两个 line 的边界上，我们就需要取两次。</li> </ul> <h2 id="浮点汇编">浮点汇编</h2> <p>一坨屎，x86 的浮点明显建立在巨大的屎山上，又臭又长。我喜欢 RISCV 的处理方式。</p> </div> </article> </div> </div> <footer class="fixed-bottom" role="contentinfo"> <div class="container mt-0"> © Copyright 2026 Hsuancheng Lin. Powered by <a href="https://jekyllrb.com/" target="_blank" rel="external nofollow noopener">Jekyll</a> with <a href="https://github.com/alshedivat/al-folio" rel="external nofollow noopener" target="_blank">al-folio</a> theme. Hosted by <a href="https://pages.github.com/" target="_blank" rel="external nofollow noopener">GitHub Pages</a>. Last updated: December 09, 2026. </div> </footer> <script>
+  window.alFolio = {
+    compatBootstrap: false
+  };
+</script> <script src="/assets/js/nav-toggle.js?v=141bd79a73ebc0f0b6ea58e440ae79fc"></script> <script defer src="https://cdn.jsdelivr.net/npm/masonry-layout@4.2.2/dist/masonry.pkgd.min.js" integrity="sha256-Nn1q/fx0H7SNLZMQ5Hw5JLaTRZp0yILA/FRexe19VdI=" crossorigin="anonymous"></script> <script defer src="https://cdn.jsdelivr.net/npm/imagesloaded@5.0.0/imagesloaded.pkgd.min.js" integrity="sha256-htrLFfZJ6v5udOG+3kNLINIKh2gvoKqwEhHYfTTMICc=" crossorigin="anonymous"></script> <script defer src="/assets/js/masonry.js?v=e49affc7bd2646f6acdad1dbe02c2359" type="text/javascript"></script> <script defer type="text/javascript" id="MathJax-script" src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-mml-chtml.js" integrity="sha256-MASABpB4tYktI2Oitl4t+78w/lyA+D7b/s9GEP0JOGI=" crossorigin="anonymous"></script> <script src="/assets/al_math/js/mathjax-setup.js"></script> <script src="/assets/js/tooltips-setup.js?v=fe487e99db6c43751e6e7bdb2d6a0611"></script> <script src="/assets/js/no_defer.js?v=53b1b1a645525975c963ce8bf8bfefcf"></script> <script defer src="/assets/js/common.js?v=87baac90f765f2f3362dcf6aaf312a8a"></script> <script defer src="/assets/js/copy_code.js?v=c8a01c11a92744d44b093fc3bda915df" type="text/javascript"></script> <script defer src="/assets/js/jupyter_new_tab.js?v=896d254890d9b47f0281f63bfccf0dee"></script> <script defer src="https://cdn.jsdelivr.net/npm/medium-zoom@1.1.0/dist/medium-zoom.min.js" integrity="sha256-ZgMyDAIYDYGxbcpJcfUnYwNevG/xi9OHKaR/8GK+jWc=" crossorigin="anonymous"></script> <script defer src="/assets/al_img_tools/js/zoom.js"></script> <script defer src="/assets/js/progress-bar.js?v=499464c5c63ced6cf7ad62509f1e2610" type="text/javascript"></script> <script src="https://cdn.jsdelivr.net/npm/vanilla-back-to-top@7.2.1/dist/vanilla-back-to-top.min.js" integrity="sha256-uMJJ3EoTyfRBoTbR+lrfu1uRQ87RZG8AR3cVNuQVeFg=" crossorigin="anonymous"></script> <script>
+    addBackToTop();
+  </script> <script type="module" src="/assets/al_search/js/search/ninja-keys.min.js"></script> <ninja-keys hidebreadcrumbs noautoloadmdicons placeholder="Type to start searching"></ninja-keys> <script src="/assets/al_search/js/search-setup.js"></script> <script>
+// get the ninja-keys element
+const ninja = document.querySelector('ninja-keys');
+
+// add the home and posts menu items
+ninja.data = [{
+    id: "nav-about",
+    title: "about",
+    section: "Navigation",
+    handler: () => {
+      window.location.href = "/";
+    },
+  },{id: "nav-blog",
+          title: "blog",
+          description: "",
+          section: "Navigation",
+          handler: () => {
+            window.location.href = "/blog/";
+          },
+        },{id: "nav-publications",
+          title: "publications",
+          description: "publications by categories in reversed chronological order. generated by jekyll-scholar.",
+          section: "Navigation",
+          handler: () => {
+            window.location.href = "/publications/";
+          },
+        },{id: "nav-projects",
+          title: "projects",
+          description: "A growing collection of your cool projects.",
+          section: "Navigation",
+          handler: () => {
+            window.location.href = "/projects/";
+          },
+        },{id: "nav-repositories",
+          title: "repositories",
+          description: "Edit the `_data/repositories.yml` and change the `github_users` and `github_repos` lists to include your own GitHub profile and repositories.",
+          section: "Navigation",
+          handler: () => {
+            window.location.href = "/repositories/";
+          },
+        },{id: "nav-teaching",
+          title: "teaching",
+          description: "Course materials, schedules, and resources.",
+          section: "Navigation",
+          handler: () => {
+            window.location.href = "/teaching/";
+          },
+        },{id: "post-csapp-chapter-3-notes",
+        
+          title: "CSAPP Chapter 3, notes",
+        
+        description: "",
+        section: "Posts",
+        handler: () => {
+          
+            window.location.href = "/blog/2026/csapp-chapter-3-notes/";
+          
+        },
+      },{id: "post-csapp-chapter-2-notes",
+        
+          title: "CSAPP Chapter 2, notes",
+        
+        description: "",
+        section: "Posts",
+        handler: () => {
+          
+            window.location.href = "/blog/2026/csapp-chapter-2-notes/";
+          
+        },
+      },{id: "post-四元数-旋转和-su-2-与-so-3-的双覆盖关系",
+        
+          title: "四元数，旋转和 SU(2) 与 SO(3) 的双覆盖关系",
+        
+        description: "",
+        section: "Posts",
+        handler: () => {
+          
+            window.location.href = "/blog/2026/quaternion-rotation-and-su2/";
+          
+        },
+      },{id: "post-语言-神-和谜语-关于三神的谜题",
+        
+          title: "语言，神，和谜语——关于三神的谜题",
+        
+        description: "",
+        section: "Posts",
+        handler: () => {
+          
+            window.location.href = "/blog/2026/three-god-problem/";
+          
+        },
+      },{id: "post-拉斯维加斯-券商-和筹码",
+        
+          title: "拉斯维加斯，券商，和筹码",
+        
+        description: "",
+        section: "Posts",
+        handler: () => {
+          
+            window.location.href = "/blog/2026/09/las-vegas-brokers-and-chips/";
+          
+        },
+      },{id: "post-llm-文字-和托尔斯泰-deepseek-v4-pro-0813-会生成-战争与和平-吗",
+        
+          title: "LLM，文字，和托尔斯泰——deepseek v4 pro 0813 会生成《战争与和平》吗？",
+        
+        description: "",
+        section: "Posts",
+        handler: () => {
+          
+            window.location.href = "/blog/2026/08/llm-writing-tolstoy-deepseek-v4-pro/";
+          
+        },
+      },{id: "post-一个按钮-按下-50-概率把你所有资产变为原先的-0-1-倍-50-概率把你所有资产变为原先的-9-倍-我们应该按下它吗",
+        
+          title: "一个按钮，按下 50% 概率把你所有资产变为原先的 0.1 倍，50% 概率把你所有资产变为原先的 9 倍，我们应该按下它吗？",
+        
+        description: "",
+        section: "Posts",
+        handler: () => {
+          
+            window.location.href = "/blog/2026/should-you-press-the-wealth-button/";
+          
+        },
+      },{id: "news-a-simple-inline-announcement-with-markdown-emoji-sparkles-smile",
+          title: 'A simple inline announcement with Markdown emoji! <img class="emoji" title=":sparkles:" alt=":sparkles:" src="https://github.githubassets.com/images/icons/emoji/unicode/2728.png" height="20" width="20"> <img class="emoji" title=":smile:" alt=":smile:" src="https://github.githubassets.com/images/icons/emoji/unicode/1f604.png" height="20" width="20">',
+          description: "",
+          section: "News",},{id: "news-lin-hsuancheng-39-s-corner-was-deployed-fireworks-fireworks-fireworks",
+          title: 'Lin Hsuancheng&#39;s Corner was deployed <img class="emoji" title=":fireworks:" alt=":fireworks:" src="https://github.githubassets.com/images/icons/emoji/unicode/1f386.png" height="20" width="20"><img class="emoji" title=":fireworks:" alt=":fireworks:" src="https://github.githubassets.com/images/icons/emoji/unicode/1f386.png" height="20" width="20"><img class="emoji" title=":fireworks:" alt=":fireworks:" src="https://github.githubassets.com/images/icons/emoji/unicode/1f386.png" height="20" width="20">',
+          description: "",
+          section: "News",},{id: "news-we-built-linhsuancheng-stream-sieve-https-github-com-linhsuancheng-stream-sieve-tada-rocket",
+          title: 'We built [LinHsuancheng/stream-sieve](https://github.com/LinHsuancheng/stream-sieve)! <img class="emoji" title=":tada:" alt=":tada:" src="https://github.githubassets.com/images/icons/emoji/unicode/1f389.png" height="20" width="20"> <img class="emoji" title=":rocket:" alt=":rocket:" src="https://github.githubassets.com/images/icons/emoji/unicode/1f680.png" height="20" width="20">',
+          description: "",
+          section: "News",},{
+        id: 'social-email',
+        title: 'email',
+        section: 'Socials',
+        handler: () => {
+          window.open("mailto:%68%73%75%61%6E%63%68%65%6E%67_%6C%69%6E@%73%74%75.%70%6B%75.%65%64%75.%63%6E", "_blank");
+        },
+      },{
+        id: 'social-rss',
+        title: 'RSS Feed',
+        section: 'Socials',
+        handler: () => {
+          window.open("/feed.xml", "_blank");
+        },
+      },];
+
+</script> <script src="/assets/al_search/js/shortcut-key.js"></script> <script defer src="/assets/al_email_protect/js/email-protect.js"></script> </body> </html>
